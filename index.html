@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南極小企鵝的手機 App</title>
+<meta name="description" content="兩個自己做來用的 Android 小工具：每日打卡、密碼檔案，免費下載。">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#1f2933;--soft:#5f6b7a;--line:#e3e7ec;--red:#e8492f;--teal:#155e75;--warn-bg:#fff7e6;--warn-line:#f3c96b}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:32px 18px 48px}
+header{text-align:center;margin-bottom:28px}
+header .penguin{font-size:44px;line-height:1}
+h1{font-size:26px;margin:10px 0 6px}
+header p{color:var(--soft);margin:0}
+nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+nav a{font-size:14px;color:var(--text);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 14px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px;margin:22px 0}
+.app-head{display:flex;gap:16px;align-items:center}
+.icon{flex:0 0 64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.icon svg{width:36px;height:36px}
+.app h2{margin:0;font-size:22px}
+.meta{color:var(--soft);font-size:14px;margin:2px 0 0}
+.lead{margin:16px 0 8px}
+.app ul{margin:8px 0 0;padding-left:1.3em}
+.app li{margin:4px 0}
+.shots{display:flex;gap:12px;overflow-x:auto;margin:18px 0 4px;padding-bottom:6px}
+.shots img{height:360px;border-radius:14px;border:1px solid var(--line)}
+.btn{display:inline-block;margin-top:18px;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:12px}
+.btn small{font-weight:400;opacity:.85;margin-left:6px}
+.red{background:var(--red)}.teal{background:var(--teal)}
+.note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:12px 16px;margin-top:16px;font-size:15px}
+.note strong{display:block;margin-bottom:4px}
+.note ul{margin:4px 0 0}
+section.guide{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px}
+section.guide h2{margin:0 0 10px;font-size:20px}
+section.guide ol{padding-left:1.3em;margin:0}
+section.guide li{margin:6px 0}
+.small{color:var(--soft);font-size:14px}
+footer{text-align:center;color:var(--soft);font-size:14px;margin-top:32px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="penguin" aria-hidden="true">🐧</div>
+  <h1>南極小企鵝的手機 App</h1>
+  <p>自己做來用的兩個小工具，歡迎下載試試看。</p>
+  <p class="small">目前只有 Android 版（Android 6.0 以上）</p>
+  <nav>
+    <a href="#checkin">每日打卡</a>
+    <a href="#password">密碼檔案</a>
+    <a href="#install">安裝步驟</a>
+  </nav>
+</header>
+
+<article class="app" id="checkin">
+  <div class="app-head">
+    <div class="icon" style="background:#fdece9" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e8492f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+    </div>
+    <div>
+      <h2>每日打卡</h2>
+      <p class="meta">版本 1.3 · 約 4 MB</p>
+    </div>
+  </div>
+  <p class="lead">想養成的小習慣，每天點一下就記下來。晚上還沒做完，手機會提醒你。</p>
+  <ul>
+    <li>自訂打卡項目，設定每天要做幾分鐘、星期幾要做</li>
+    <li>按「開始」計時，時間到自動幫你打卡；切到別的 App，時間到也會通知你</li>
+    <li>每天晚上 8 點和 10 點提醒還沒打卡的項目，全部完成就不吵你</li>
+    <li>看最近 7 天的完成情況和每個項目的累計天數</li>
+    <li>累計滿 100 天有慶祝畫面</li>
+    <li>可以匯出、匯入備份，換手機也帶得走</li>
+    <li>不用註冊、不用網路，資料只存在你的手機裡</li>
+  </ul>
+  <div class="shots" data-shots>
+    <img src="screenshots/checkin-1.png" alt="每日打卡畫面 1" loading="lazy">
+    <img src="screenshots/checkin-2.png" alt="每日打卡畫面 2" loading="lazy">
+    <img src="screenshots/checkin-3.png" alt="每日打卡畫面 3" loading="lazy">
+  </div>
+  <a class="btn red" href="downloads/daily-checkin.apk" download>下載每日打卡<small>APK</small></a>
+</article>
+
+<article class="app" id="password">
+  <div class="app-head">
+    <div class="icon" style="background:#e3eff2" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#155e75" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>
+    </div>
+    <div>
+      <h2>密碼檔案</h2>
+      <p class="meta">版本 1.0.10 · 約 7 MB</p>
+    </div>
+  </div>
+  <p class="lead">取代紙本密碼筆記的個人帳號本。所有資料用你設定的主密碼加密，只存在這支手機裡。</p>
+  <ul>
+    <li>主密碼解鎖，也可以開指紋解鎖</li>
+    <li>一段時間沒操作就自動上鎖；複製的密碼 30 秒後從剪貼簿清掉</li>
+    <li>密碼預設隱藏，畫面不能截圖</li>
+    <li>可以記「用 Google 帳號登入」的網站，不用另外存密碼</li>
+    <li>可以產生一組強密碼</li>
+    <li>記下訂閱的開始日和結束日，到期前一星期早上 9 點通知你</li>
+    <li>可匯入 CSV（例如 Google 密碼管理工具匯出的檔案），自己選哪一欄是網站、帳號、密碼</li>
+    <li>匯出加密備份，或匯出要密碼才能打開的 Excel 檔</li>
+  </ul>
+  <div class="shots" data-shots>
+    <img src="screenshots/password-1.png" alt="密碼檔案畫面 1" loading="lazy">
+    <img src="screenshots/password-2.png" alt="密碼檔案畫面 2" loading="lazy">
+    <img src="screenshots/password-3.png" alt="密碼檔案畫面 3" loading="lazy">
+  </div>
+  <div class="note">
+    <strong>下載前請先看一下</strong>
+    <ul>
+      <li>這是個人作品，沒有經過專業的資安檢測，要不要放重要的帳號，請自己判斷。</li>
+      <li><b>忘記主密碼，資料就救不回來</b>，只能全部清除重新開始。</li>
+      <li>資料只在這支手機裡，請定期到「安全與備份」匯出加密備份。</li>
+    </ul>
+  </div>
+  <a class="btn teal" href="downloads/password-file.apk" download>下載密碼檔案<small>APK</small></a>
+</article>
+
+<section class="guide" id="install">
+  <h2>Android 安裝步驟</h2>
+  <ol>
+    <li>用手機打開這個網頁，點上面的下載按鈕。</li>
+    <li>下載完成後點開檔案。手機可能會提醒「這類檔案可能有害」，選「仍要下載」或「下載」。</li>
+    <li>第一次安裝時，手機會問要不要允許瀏覽器（例如 Chrome）「安裝不明應用程式」，到設定裡打開「允許這個來源」，再按返回。</li>
+    <li>按「安裝」。如果出現 Google Play 安全防護的提示，可以選擇讓它掃描，或點「更多詳細資料」後選「仍要安裝」。</li>
+    <li>打開 App，看到要通知權限時請按「允許」，提醒才收得到。</li>
+  </ol>
+  <p class="small">這兩個 App 不在 Google Play 上架，所以需要這幾個步驟。iPhone 目前不能安裝。</p>
+</section>
+
+<footer>
+  製作人：南極小企鵝 · 個人作品，免費分享
+</footer>
+</main>
+<script>
+document.querySelectorAll('[data-shots] img').forEach(function(img){
+  function hide(){var box=img.parentNode;img.remove();if(box&&!box.querySelector('img'))box.remove();}
+  if(img.complete&&img.naturalWidth===0&&img.src){hide();return;}
+  img.addEventListener('error',hide);
+  img.loading='eager';
+});
+</script>
+</body>
+</html>
