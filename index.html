@@ -81,7 +81,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:32px}
     <img src="screenshots/checkin-2.png" alt="每日打卡畫面 2" loading="lazy">
     <img src="screenshots/checkin-3.png" alt="每日打卡畫面 3" loading="lazy">
   </div>
-  <a class="btn red" href="downloads/daily-checkin.apk" download>下載每日打卡<small>APK</small></a>
+  <a class="btn red" href="downloads/daily-checkin.apk" download data-app="daily_checkin">下載每日打卡<small>APK</small></a>
 </article>
 
 <article class="app" id="password">
@@ -118,7 +118,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:32px}
       <li>資料只在這支手機裡，請定期到「安全與備份」匯出加密備份。</li>
     </ul>
   </div>
-  <a class="btn teal" href="downloads/password-file.apk" download>下載密碼檔案<small>APK</small></a>
+  <a class="btn teal" href="downloads/password-file.apk" download data-app="password_file">下載密碼檔案<small>APK</small></a>
 </article>
 
 <section class="guide" id="install">
@@ -143,6 +143,21 @@ document.querySelectorAll('[data-shots] img').forEach(function(img){
   if(img.complete&&img.naturalWidth===0&&img.src){hide();return;}
   img.addEventListener('error',hide);
   img.loading='eager';
+});
+</script>
+<script>
+// GA4：把 G- 開頭的評估 ID 填在這裡；空白時不會載入任何統計。
+var GA_ID='';
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+if(/^G-[A-Z0-9]+$/.test(GA_ID)){
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+  gtag('js',new Date());gtag('config',GA_ID);
+}
+document.querySelectorAll('a[data-app]').forEach(function(a){
+  a.addEventListener('click',function(){
+    if(GA_ID)gtag('event','app_download',{app_name:a.dataset.app,transport_type:'beacon'});
+  });
 });
 </script>
 </body>
