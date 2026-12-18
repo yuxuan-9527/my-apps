@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="images/penguin.jpg">
 <title>南極小企鵝的手機 App</title>
 <meta name="description" content="兩個自己做來用的 Android 小工具：每日打卡、密碼檔案，免費下載。">
 <style>
@@ -11,7 +12,7 @@
 body{margin:0;font-family:-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
 main{max-width:760px;margin:0 auto;padding:32px 18px 48px}
 header{text-align:center;margin-bottom:28px}
-header .penguin{font-size:44px;line-height:1}
+header .penguin{width:112px;height:112px;border-radius:50%;background:#fff;border:1px solid var(--line);object-fit:cover;display:block;margin:0 auto}
 h1{font-size:26px;margin:10px 0 6px}
 header p{color:var(--soft);margin:0}
 nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
@@ -44,7 +45,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:32px}
 <body>
 <main>
 <header>
-  <div class="penguin" aria-hidden="true">🐧</div>
+  <img class="penguin" src="images/penguin.jpg" alt="南極小企鵝" width="112" height="112">
   <h1>南極小企鵝的手機 App</h1>
   <p>自己做來用的兩個小工具，歡迎下載試試看。</p>
   <p class="small">目前只有 Android 版（Android 6.0 以上）</p>
