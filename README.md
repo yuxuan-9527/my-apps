@@ -2,7 +2,7 @@
 
 三個自己做來用的 Android 小工具的下載頁：https://yuxuan-9527.github.io/my-apps/
 
-- 每日打卡（1.3）：`downloads/daily-checkin.apk`
+- 每日打卡（1.4）：`downloads/daily-checkin.apk`
 - 密碼檔案（1.0.10）：`downloads/password-file.apk`
 - 小金庫（1.0.1）：`downloads/pocketvault.apk`
 
