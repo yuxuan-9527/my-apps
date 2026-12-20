@@ -208,7 +208,6 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:32px}
   var ua=navigator.userAgent||'', q=location.search;
   var isLine=/\bLine\//i.test(ua), name=isLine?'LINE':/FBAN|FBAV|FB_IAB/.test(ua)?'Facebook':/Instagram/.test(ua)?'Instagram':/MicroMessenger/.test(ua)?'微信':'';
   if(/[?&]inapp=test/.test(q))name=name||'LINE';
-  if(isLine&&!/openExternalBrowser=1/.test(q)){location.replace(location.pathname+(q?q+'&':'?')+'openExternalBrowser=1'+location.hash);return;}
   if(!name)return;
   var box=document.getElementById('inapp');box.hidden=false;document.getElementById('inapp-name').textContent=name+' 內建的瀏覽器';
   var url=location.origin+location.pathname;
