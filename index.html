@@ -44,10 +44,23 @@ section.guide ol{padding-left:1.3em;margin:0}
 section.guide li{margin:6px 0}
 .small{color:var(--soft);font-size:14px}
 footer{text-align:center;color:var(--soft);font-size:14px;margin-top:32px}
+.inapp{background:#fff1ee;border:1px solid #f3b7a8;border-radius:14px;padding:14px 16px;margin:0 0 18px;font-size:15px}
+.inapp strong{display:block;margin-bottom:4px;color:#b3341d}
+.inapp ol{margin:4px 0 0;padding-left:1.3em}
+.inapp button{margin-top:8px;font:inherit;font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid #e8492f;background:#fff;color:#b3341d}
 </style>
 </head>
 <body>
 <main>
+<div class="inapp" id="inapp" hidden>
+  <strong>這裡沒辦法下載安裝檔</strong>
+  你現在是在 <span id="inapp-name">App 內建的瀏覽器</span>裡看這個網頁，它不支援下載檔案。請改用 Chrome 打開：
+  <ol>
+    <li>點右上角的「⋮」或「⋯」</li>
+    <li>選「用預設瀏覽器開啟」或「在 Chrome 中開啟」</li>
+  </ol>
+  <button type="button" id="inapp-copy">複製網址</button> <span class="small">（也可以複製網址，貼到 Chrome）</span>
+</div>
 <header>
   <img class="penguin" src="images/penguin.jpg" alt="南極小企鵝" width="112" height="112">
   <h1>南極小企鵝的手機 App</h1>
@@ -188,6 +201,19 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:32px}
   製作人：南極小企鵝 · 個人作品，免費分享<br><span style="font-size:13px">本網頁使用 Google Analytics 統計瀏覽次數</span>
 </footer>
 </main>
+<script>
+(function(){
+  var ua=navigator.userAgent||'', q=location.search;
+  var isLine=/\bLine\//i.test(ua), name=isLine?'LINE':/FBAN|FBAV|FB_IAB/.test(ua)?'Facebook':/Instagram/.test(ua)?'Instagram':/MicroMessenger/.test(ua)?'微信':'';
+  if(/[?&]inapp=test/.test(q))name=name||'LINE';
+  if(isLine&&!/openExternalBrowser=1/.test(q)){location.replace(location.pathname+(q?q+'&':'?')+'openExternalBrowser=1'+location.hash);return;}
+  if(!name)return;
+  var box=document.getElementById('inapp');box.hidden=false;document.getElementById('inapp-name').textContent=name+' 內建的瀏覽器';
+  var url=location.origin+location.pathname;
+  document.getElementById('inapp-copy').onclick=function(){var b=this;function ok(){b.textContent='已複製';}if(navigator.clipboard)navigator.clipboard.writeText(url).then(ok,function(){prompt('請複製這個網址',url);});else prompt('請複製這個網址',url);};
+  document.querySelectorAll('a[data-app]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();box.scrollIntoView({behavior:'smooth'});});});
+})();
+</script>
 <script>
 document.querySelectorAll('[data-shots] img').forEach(function(img){
   function hide(){var box=img.parentNode;img.remove();if(box&&!box.querySelector('img'))box.remove();}
