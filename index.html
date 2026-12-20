@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="images/penguin.jpg">
 <title>南極小企鵝的手機 App</title>
-<meta name="description" content="兩個自己做來用的 Android 小工具：每日打卡、密碼檔案，免費下載。">
+<meta name="description" content="三個自己做來用的 Android 小工具：每日打卡、密碼檔案、小金庫，免費下載。">
 <style>
-:root{--bg:#f7f8fa;--card:#fff;--text:#1f2933;--soft:#5f6b7a;--line:#e3e7ec;--red:#e8492f;--teal:#155e75;--warn-bg:#fff7e6;--warn-line:#f3c96b}
+:root{--green:#2f5d50;--bg:#f7f8fa;--card:#fff;--text:#1f2933;--soft:#5f6b7a;--line:#e3e7ec;--red:#e8492f;--teal:#155e75;--warn-bg:#fff7e6;--warn-line:#f3c96b}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
 main{max-width:760px;margin:0 auto;padding:32px 18px 48px}
@@ -30,7 +30,11 @@ nav a{font-size:14px;color:var(--text);text-decoration:none;background:var(--car
 .shots img{height:360px;border-radius:14px;border:1px solid var(--line)}
 .btn{display:inline-block;margin-top:18px;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:12px}
 .btn small{font-weight:400;opacity:.85;margin-left:6px}
-.red{background:var(--red)}.teal{background:var(--teal)}
+.red{background:var(--red)}.teal{background:var(--teal)}.green{background:var(--green)}
+section.notice{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:18px;padding:22px 22px 18px;margin:22px 0}
+section.notice h2{margin:0 0 8px;font-size:20px}
+section.notice ul{margin:0;padding-left:1.3em}
+section.notice li{margin:6px 0}
 .note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:12px 16px;margin-top:16px;font-size:15px}
 .note strong{display:block;margin-bottom:4px}
 .note ul{margin:4px 0 0}
@@ -47,11 +51,13 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:32px}
 <header>
   <img class="penguin" src="images/penguin.jpg" alt="南極小企鵝" width="112" height="112">
   <h1>南極小企鵝的手機 App</h1>
-  <p>自己做來用的兩個小工具，歡迎下載試試看。</p>
+  <p>自己做來用的三個小工具，歡迎下載試試看。</p>
   <p class="small">目前只有 Android 版（Android 6.0 以上）</p>
   <nav>
     <a href="#checkin">每日打卡</a>
     <a href="#password">密碼檔案</a>
+    <a href="#pocketvault">小金庫</a>
+    <a href="#notice">注意事項</a>
     <a href="#install">安裝步驟</a>
   </nav>
 </header>
@@ -121,6 +127,57 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:32px}
   <a class="btn teal" href="downloads/password-file.apk" download data-app="password_file">下載密碼檔案<small>APK</small></a>
 </article>
 
+<article class="app" id="pocketvault">
+  <div class="app-head">
+    <div class="icon" style="background:#e4eeea" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2f5d50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="15" rx="2.5"/><circle cx="12" cy="9.5" r="2.8"/><path d="M8.5 14.5h7"/><path d="M7 18.5v2M17 18.5v2"/></svg>
+    </div>
+    <div>
+      <h2>小金庫</h2>
+      <p class="meta">版本 1.0.1 · 約 7 MB</p>
+    </div>
+  </div>
+  <p class="lead">家庭／個人記帳本。收入、支出、固定支出和投資都記在一起，資料用你的登入密碼加密，只存在這支手機裡。</p>
+  <ul>
+    <li>記一筆：收入、支出、投資都能記，金額可以直接打算式（例如 500+90）</li>
+    <li>每月收入、支出、結餘一眼看完，也看得到「不含投資的結餘」</li>
+    <li>固定支出（房租、水電、電話、保險⋯）按月填，忘了填會提醒</li>
+    <li>預約款項：定期定額、訂閱、保費到期時提醒你確認</li>
+    <li>年度總覽，每個投資標的的投入、賣出、配息和損益</li>
+    <li>搜尋明細，全形半形、大小寫都找得到</li>
+    <li>每晚記帳提醒、季末備份提醒，時間可以自己設定或關掉</li>
+    <li>匯出要密碼才能打開的 Excel，也能匯入 Excel，換手機帶得走</li>
+    <li>可以開指紋解鎖；不用註冊、不用網路</li>
+  </ul>
+  <div class="shots" data-shots>
+    <img src="screenshots/pocketvault-1.png" alt="小金庫畫面 1" loading="lazy">
+    <img src="screenshots/pocketvault-2.png" alt="小金庫畫面 2" loading="lazy">
+    <img src="screenshots/pocketvault-3.png" alt="小金庫畫面 3" loading="lazy">
+  </div>
+  <div class="note">
+    <strong>下載前請先看一下</strong>
+    <ul>
+      <li>這是個人作品，沒有經過專業的資安和會計檢查，計算結果請自己核對。</li>
+      <li><b>忘記登入密碼，資料就救不回來</b>，只能全部清除重新開始。</li>
+      <li>資料只在這支手機裡，請定期到「設定」匯出 Excel 備份（打開 Excel 的密碼就是登入密碼）。</li>
+    </ul>
+  </div>
+  <a class="btn green" href="downloads/pocketvault.apk" download data-app="pocketvault">下載小金庫<small>APK</small></a>
+</article>
+
+<section class="notice" id="notice">
+  <h2>注意事項</h2>
+  <ul>
+    <li>這些都是個人作品、免費分享，<b>沒有經過專業的資安檢測</b>。使用前請自己評估，使用上的風險請自行負擔。</li>
+    <li>三個 App 都不用網路、不用註冊，<b>資料只存在你自己的手機裡</b>，不會傳給任何人，作者也看不到。</li>
+    <li>也因為這樣，手機壞掉、換手機或解除安裝後，<b>作者沒辦法幫你找回資料</b>。請養成定期匯出備份的習慣。</li>
+    <li><b>更新：</b>下載新版直接安裝在舊版上面，資料會保留。<b>不要先解除安裝</b>，解除安裝會把 App 裡的資料一起刪掉。</li>
+    <li>只有 Android 版，也沒有在 Google Play 上架，所以安裝時手機會跳出警告，這是正常的（見下方安裝步驟）。</li>
+    <li>請從這個網頁下載。別人轉傳的安裝檔可能被改過，不建議安裝。</li>
+    <li>這個網頁用 Google Analytics 統計瀏覽和下載次數，不會收集你的姓名或聯絡方式。</li>
+  </ul>
+</section>
+
 <section class="guide" id="install">
   <h2>Android 安裝步驟</h2>
   <ol>
@@ -130,11 +187,11 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:32px}
     <li>按「安裝」。如果出現 Google Play 安全防護的提示，可以選擇讓它掃描，或點「更多詳細資料」後選「仍要安裝」。</li>
     <li>打開 App，看到要通知權限時請按「允許」，提醒才收得到。</li>
   </ol>
-  <p class="small">這兩個 App 不在 Google Play 上架，所以需要這幾個步驟。iPhone 目前不能安裝。</p>
+  <p class="small">這些 App 不在 Google Play 上架，所以需要這幾個步驟。iPhone 目前不能安裝。</p>
 </section>
 
 <footer>
-  製作人：南極小企鵝 · 個人作品，免費分享
+  製作人：南極小企鵝 · 個人作品，免費分享<br><span style="font-size:13px">本網頁使用 Google Analytics 統計瀏覽次數</span>
 </footer>
 </main>
 <script>
