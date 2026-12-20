@@ -44,6 +44,7 @@ section.guide ol{padding-left:1.3em;margin:0}
 section.guide li{margin:6px 0}
 .small{color:var(--soft);font-size:14px}
 footer{text-align:center;color:var(--soft);font-size:14px;margin-top:32px}
+[hidden]{display:none!important}
 .inapp{background:#fff1ee;border:1px solid #f3b7a8;border-radius:14px;padding:14px 16px;margin:0 0 18px;font-size:15px}
 .inapp strong{display:block;margin-bottom:4px;color:#b3341d}
 .inapp ol{margin:4px 0 0;padding-left:1.3em}
@@ -59,6 +60,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:32px}
     <li>點右上角的「⋮」或「⋯」</li>
     <li>選「用預設瀏覽器開啟」或「在 Chrome 中開啟」</li>
   </ol>
+  <a id="inapp-chrome" class="btn red" style="margin:10px 0 4px;padding:10px 18px" hidden>用 Chrome 打開這個網頁</a><br>
   <button type="button" id="inapp-copy">複製網址</button> <span class="small">（也可以複製網址，貼到 Chrome）</span>
 </div>
 <header>
@@ -210,6 +212,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:32px}
   if(!name)return;
   var box=document.getElementById('inapp');box.hidden=false;document.getElementById('inapp-name').textContent=name+' 內建的瀏覽器';
   var url=location.origin+location.pathname;
+  if(/Android/i.test(ua)){var c=document.getElementById('inapp-chrome');c.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end';c.hidden=false;}
   document.getElementById('inapp-copy').onclick=function(){var b=this;function ok(){b.textContent='已複製';}if(navigator.clipboard)navigator.clipboard.writeText(url).then(ok,function(){prompt('請複製這個網址',url);});else prompt('請複製這個網址',url);};
   document.querySelectorAll('a[data-app]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();box.scrollIntoView({behavior:'smooth'});});});
 })();
