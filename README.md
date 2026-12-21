@@ -4,7 +4,7 @@
 
 - 每日打卡（1.4）：`downloads/daily-checkin.apk`
 - 密碼檔案（1.0.10）：`downloads/password-file.apk`
-- 小金庫（1.0.1）：`downloads/pocketvault.apk`
+- 小金庫（1.0.2）：`downloads/pocketvault.apk`
 
 網頁是 `index.html`。截圖放在 `screenshots/`（檔名 checkin-1.png、password-1.png、pocketvault-1.png…），沒有截圖時網頁會自動不顯示截圖區。
 
